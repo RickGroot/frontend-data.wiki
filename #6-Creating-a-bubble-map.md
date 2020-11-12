@@ -127,3 +127,57 @@ function onZoom(event, d) {
     mapSVG.select('svg g').attr('transform', event.transform);
 }
 ```
+
+## Slider
+Bij mijn visualisatie wil ik graag een slider gebruiken waarmee je een hoogte kan selecteren, waarmee vervolgens de kleuren op de map veranderen. Om dit te doen heb ik gebruik gemaakt van een library, d3-simple-slider. Hiermee kan ik makkelijk een werkende slider inladen waar ik de waarde kan aflezen.
+```javascript
+var slider = d3
+    .sliderVertical()
+    .min(170)
+    .max(255)
+    .step(5)
+    .width(300)
+    .displayValue(false)
+
+d3.select('#slider')
+    .append('svg')
+    .append('g')
+    .attr('transform', 'translate(45,30)')
+    .call(slider);
+
+let value = slider.on('onchange', (val) => {
+    d3.select('#value').text(val); //chance html text
+    updateColor(val); //calls updatColor function
+});
+```
+Nu moet ik alleen de value van de slider nog zien om te zetten in een kleur. Dit is een heel stuk moeilijker als ik had verwacht. De cirkels staan al in mijn map, en als ik daarvan de kleur aan wil passen heb ik de data van de cirkels weer nodig, maar die heb ik niet meer omdat ze al op mijn map staan. Dan moet ik op de plek waar de cirkels worden geplaatst meteen de kleur aanpassen. Wanneer ik dit doe wordt de kleur inderdaad anders, alleen dan loop ik tegen een ander probleem aan. Omdat die functie maar 1x wordt uitgevoerd kan ik de kleur op die plek niet dynamisch maken.    
+Kortom kan ik dus niet met een join() of enter() werken omdat ik de data niet meer bereikbaar heb buiten mijn functie, maar in die functie kan ook niet omdat deze maar 1x wordt aangeroepen, en verder weet ik ook geen oplossingen meer om dit op te lossen.    
+
+Uiteindelijk heb ik alle cirkels een class gegeven waar de hoogte van een parkeergarage in zit, en ben ik daarmee verder gaan werken. Wanneer de slider nu wordt veranderd checkt een functie of de value van de class hoger of lager is als die van de slider, en past op basis daarvan de class/kleur aan.
+```javascript
+//this gets added to where my circle gets appended
+.attr('class', d => {
+            return d.maximumVehicleHeight
+        }) //adds class to interact with slider
+
+
+//this gets called later in my code
+let value = slider.on('onchange', (val) => {
+    d3.select('#value').text(val); //chance html text
+    updateColor(val); //calls updatColor function
+});
+
+//function that updates circle color based on slider value
+function updateColor(val) {
+    document.querySelectorAll('circle').forEach(function colorFunc(d) { //chances classes with vanilla JS
+        if (parseInt(d.classList) > val) {
+            d.classList.remove('redDot'); //removes class if it's there
+            d.classList.add('greenDot'); //adds correct class
+        } else {
+            d.classList.remove('greenDot');
+            d.classList.add('redDot');
+        }
+    });
+}
+```
+Op deze manier kan ik alsnog mijn kleuren updaten, doormiddel van een class en vanilla javascript. Ik moest hier even creatief voor zijn, maar een andere manier heb ik niet kunnen bedenken.
