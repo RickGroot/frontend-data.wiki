@@ -62,4 +62,4 @@ if (itemArr1.areaid === itemArr2.areaid) {
     });
 }
 ```
-Met de code hierboven push ik bij elke overeenkomende ID een object met de data die ik zelf belangrijk vind. Zo heb ik de startDate eruit gelaten, en nog wel meer velden die ik niet nodig ga hebben. Deze objecten worden allemaal in de compiled array gestopt. Deze heeft nu dus clean data. Hierna return ik de code nog, zodat de data ook nog terug wordt gestuurd naar de variabele. De hele functie is [hier](https://github.com/Rickert41/functional-programming/blob/ea015e03527e414e8246290a210fd0e177b450dc/index.js#L61-L90) te vinden.
+Met de code hierboven push ik bij elke overeenkomende ID een object met de data die ik zelf belangrijk vind. Zo heb ik de startDate eruit gelaten, en nog wel meer velden die ik niet nodig ga hebben. Deze objecten worden allemaal in de compiled array gestopt. Deze heeft nu dus clean data. Hierna return ik de code nog, zodat de data ook nog terug wordt gestuurd naar de variabele. De hele functie is [hier](https://github.com/Rickert41/functional-programming/blob/ea015e03527e414e8246290a210fd0e177b450dc/index.js#L61-L90) te vinden. (*Linkt naar FP repo*)
