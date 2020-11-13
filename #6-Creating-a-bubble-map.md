@@ -152,7 +152,8 @@ let value = slider.on('onchange', (val) => {
 });
 ```
 Nu moet ik alleen de value van de slider nog zien om te zetten in een kleur. Dit is een heel stuk moeilijker als ik had verwacht. De cirkels staan al in mijn map, en als ik daarvan de kleur aan wil passen heb ik de data van de cirkels weer nodig, maar die heb ik niet meer omdat ze al op mijn map staan. Dan moet ik op de plek waar de cirkels worden geplaatst meteen de kleur aanpassen. Wanneer ik dit doe wordt de kleur inderdaad anders, alleen dan loop ik tegen een ander probleem aan. Omdat die functie maar 1x wordt uitgevoerd kan ik de kleur op die plek niet dynamisch maken.    
-Kortom kan ik dus niet met een join() of enter() werken omdat ik de data niet meer bereikbaar heb buiten mijn functie, maar in die functie kan ook niet omdat deze maar 1x wordt aangeroepen, en verder weet ik ook geen oplossingen meer om dit op te lossen.    
+
+Kortom kan ik dus niet met een join() of enter() werken omdat ik de data niet meer bereikbaar heb buiten mijn functie, maar in die functie kan ook niet omdat deze maar 1x wordt aangeroepen, en verder weet ik ook geen manieren meer om dit met d3 op te lossen.    
 
 Uiteindelijk heb ik alle cirkels een class gegeven waar de hoogte van een parkeergarage in zit, en ben ik daarmee verder gaan werken. Wanneer de slider nu wordt veranderd checkt een functie of de value van de class hoger of lager is als die van de slider, en past op basis daarvan de class/kleur aan.
 ```javascript
@@ -181,4 +182,4 @@ function updateColor(val) {
     });
 }
 ```
-Op deze manier kan ik alsnog mijn kleuren updaten, doormiddel van een class en vanilla javascript. Ik moest hier even creatief voor zijn, maar een andere manier heb ik niet kunnen bedenken.
+Op deze manier kan ik alsnog mijn kleuren updaten, doormiddel van een class en vanilla javascript. Ik moest hier even creatief voor zijn, maar een andere manier heb ik helaas even niet kunnen bedenken.
